@@ -1,7 +1,7 @@
 /* Service worker фан-клуба «Слабый герой».
    Кэширует статику для офлайна. Данные Supabase идут только по сети. */
 const CACHE = "hero-club-v2";
-const ASSETS = ["./", "./index.html", "./app.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const ASSETS = ["./", "./index.html", "./app.js", "./app-data.js", "./app-core.js", "./app-games.js", "./app-extra.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
